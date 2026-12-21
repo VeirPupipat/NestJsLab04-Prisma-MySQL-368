@@ -48,4 +48,10 @@ export const books: Book[] = [
         id: 10, title: 'การจัดการฐานข้อมูลไม่มีโครงสร้าง', author: 'อนุชา พรหมมา',
         category: 'database', price: 460, year: 2567
     },
+    // ข้อมูลเดิมในไฟล์ books.data.ts
+    {
+        id: 1, title: 'สถาปัตยกรรมคอมพิวเตอร์', author: 'ธนกฤต วงศ์เรือง',
+        category: 'hardware', price: 320, year: 2562
+    }
+
 ];
