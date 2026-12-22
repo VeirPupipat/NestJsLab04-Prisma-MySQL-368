@@ -27,4 +27,15 @@ model Book {
   @@map("books")
 }
 
+model Menu {
+  id         Int      @id @default(autoincrement())
+  name       String   @db.VarChar(120)
+  sku        String   @unique @db.VarChar(20)
+  category   String   @db.VarChar(30)
+  price      Decimal  @db.Decimal(10, 2)
+  spicyLevel Int      @default(0)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
 
+  @@map("menus")
+}

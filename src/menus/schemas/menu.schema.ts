@@ -26,6 +26,17 @@ const nameSchema = z
   .min(1, 'name must be at least 1 character')
   .max(120, 'name must be at most 120 characters');
 
+const skuSchema = z
+  .string({
+    error: (issue) =>
+      issue.input === undefined
+        ? 'sku is required'
+        : 'sku must be a string',
+  })
+  .trim()
+  .min(1, 'sku must be at least 1 character')
+  .max(20, 'sku must be at most 20 characters');
+
 const shopSchema = z
   .string({
     error: (issue) =>
@@ -48,9 +59,8 @@ const priceSchema = z.coerce
         ? 'price is required'
         : 'price must be a number',
   })
-  .int('price must be an integer')
-  .min(10, 'price must be at least 10')
-  .max(500, 'price must be at most 500');
+  .finite('price must be a valid number')
+  .min(0, 'price must be at least 0');
 
 const spicyLevelSchema = z.coerce
   .number({
@@ -78,7 +88,8 @@ const isNonSpicyCategory = (category: MenuCategory | undefined) =>
 export const createMenuSchema = z
   .object({
     name: nameSchema,
-    shop: shopSchema,
+    sku: skuSchema,
+    shop: shopSchema.optional(),
     category: categorySchema,
     price: priceSchema,
     spicyLevel: spicyLevelSchema,
@@ -96,6 +107,7 @@ export const createMenuSchema = z
 export const updateMenuSchema = z
   .object({
     name: nameSchema.optional(),
+    sku: skuSchema.optional(),
     shop: shopSchema.optional(),
     category: categorySchema.optional(),
     price: priceSchema.optional(),
@@ -124,7 +136,6 @@ export const getMenusQuerySchema = z
     category: categorySchema.optional(),
     maxPrice: z.coerce
       .number({ error: 'maxPrice must be a number' })
-      .int('maxPrice must be an integer')
       .min(0, 'maxPrice must be at least 0')
       .optional(),
     page: z.coerce

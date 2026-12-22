@@ -22,3 +22,8 @@ export * from './enums.js';
  * 
  */
 export type Book = Prisma.BookModel
+/**
+ * Model Menu
+ * 
+ */
+export type Menu = Prisma.MenuModel
